@@ -1,45 +1,249 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Articulus Surgical Assignment</title>
+<title>Articulus Surgical Assignment — Interactive Demo</title>
 <style>
-body{font-family:Arial,sans-serif;background:#101827;color:#f1f5f9;margin:0;line-height:1.6}
-main{max-width:850px;margin:60px auto;padding:30px}
-section{background:#1e293b;padding:25px;margin:20px 0;border-radius:12px}
-h1{color:#60a5fa;font-size:36px}
-h2{color:#93c5fd}
-a{color:#60a5fa}
-.btn{display:inline-block;background:#2563eb;color:white;padding:12px 18px;border-radius:7px;text-decoration:none;margin:8px 8px 8px 0}
-footer{color:#94a3b8;margin-top:35px}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--line:#30425e;--text:#e8eef8;--muted:#a8b6ca;--blue:#4b9cff;--red:#ff656f;--green:#42d6a4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17263d 0,#0b1220 55%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:30px 20px 18px;text-align:center}
+header h1{margin:0;color:#78b5ff;font-size:clamp(25px,4vw,38px);letter-spacing:.2px}
+header p{margin:8px 0 0;color:var(--muted)}
+main{max-width:1120px;margin:auto;padding:0 18px 38px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 20px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:#1b2a41;color:var(--text);transition:.15s}
+button:hover{border-color:#6aaeff;transform:translateY(-1px)}
+button.active,.primary{background:#1765bd;border-color:#3989e7;color:white}
+.secondary{background:#26354c}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.panel{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 12px 35px #0003}
+.canvas-wrap{position:relative;width:100%;height: min(68vw,680px);min-height:420px;background:#0d1727;border:1px solid #30425e;border-radius:11px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.side h2{font-size:17px;margin:0 0 10px;color:#9bc8ff}
+.side p{color:var(--muted);font-size:13px;margin:7px 0 13px}
+.side .group{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #2b3c55}
+.side .group:last-child{border:0;margin:0;padding:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.status{background:#0d1727;border:1px solid #30425e;border-radius:9px;padding:11px;color:#cbd8e9;font-size:13px;min-height:50px}
+.status.good{border-color:#287e68;color:#9cebd0}
+.status.bad{border-color:#9b4b56;color:#ffb3b8}
+.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+kbd{background:#26364d;border:1px solid #415570;border-radius:5px;padding:1px 6px;color:white}
+.hidden{display:none!important}
+.result{font-size:13px;color:#d6e2f2;white-space:pre-line}
+footer{text-align:center;color:#8293aa;font-size:12px;padding:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.canvas-wrap{height: min(105vw,620px);min-height:350px}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .group{border:0;padding:0;margin:0}}
+@media(max-width:520px){.side{display:block}.side .group{border-bottom:1px solid #2b3c55;padding-bottom:12px;margin-bottom:12px}}
 </style>
 </head>
 <body>
-<main>
+<header>
 <h1>Articulus Surgical Assignment</h1>
-<p>C++ Assignment | Circle Rasterization & Best-Fit Circle</p>
-
-<section>
-<h2>Problem 1: Circle Rasterization</h2>
-<p>Implementation of circle rasterization on a 20 × 20 grid with mouse interaction and circle visualization.</p>
+<p>Interactive browser demo · Circle Rasterization &amp; Best-Fit Circle</p>
+</header>
+<main>
+<div class="tabs">
+<button id="tabRaster" class="active" type="button">Problem 1 · Circle Rasterization</button>
+<button id="tabFit" type="button">Problem 2 · Best-Fit Circle</button>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="canvas-wrap"><canvas id="board" aria-label="Interactive 20 by 20 point grid"></canvas></div>
+<div class="legend" id="legend">
+<span><i class="dot" style="background:#9aa7b8"></i>Unselected grid points</span>
+<span><i class="dot" style="background:#3995ff"></i>Rasterized circumference points</span>
+<span><i class="dot" style="background:#ff626d"></i>Inner / outer circles</span>
+</div>
 </section>
-
-<section>
-<h2>Problem 2: Best-Fit Circle</h2>
-<p>Interactive point selection and least-squares best-fit circle calculation using Gaussian elimination.</p>
-</section>
-
-<section>
-<h2>Project Source Code</h2>
-<p>Explore the C++ source code, framework, documentation and tests.</p>
-<a class="btn" href="https://github.com/durgeswarreddy8/Articulus-Surgical-Assignment">View GitHub Repository</a>
-</section>
-
-<footer>
-<p>Articulus Surgical Assignment | C++ Project</p>
-</footer>
+<aside class="panel side">
+<div class="group" id="rasterControls">
+<h2>Circle Rasterization</h2>
+<p>Drag with the left mouse button. The press location is the exact circle center; dragging sets its radius. Release to rasterize the circumference.</p>
+<div class="actions"><button id="clearRaster" class="secondary" type="button">New circle / Clear</button></div>
+</div>
+<div class="group hidden" id="fitControls">
+<h2>Best-Fit Circle</h2>
+<p>Click grid points to select or deselect them. Press <kbd>G</kbd> to calculate the algebraic least-squares circle, or <kbd>C</kbd> to clear.</p>
+<div class="actions">
+<button id="calculate" class="primary" type="button">Calculate (G)</button>
+<button id="clearFit" class="secondary" type="button">Clear (C)</button>
+</div>
+</div>
+<div class="group">
+<h2>Status</h2>
+<div class="status" id="status" role="status" aria-live="polite">Drag on the grid to draw a circle.</div>
+</div>
+<div class="group">
+<h2>Calculation</h2>
+<div class="result" id="result">No calculation yet.</div>
+</div>
+<div class="group">
+<h2>Method</h2>
+<p id="methodText">Grid points are highlighted when their radial distance differs from the requested radius by no more than half the grid spacing. Red circles show the minimum and maximum radii of highlighted points.</p>
+</div>
+</aside>
+</div>
 </main>
+<footer>Articulus Surgical Assignment · 20 × 20 grid · Browser implementation</footer>
+<script>
+(() => {
+'use strict';
+const N=20, canvas=document.getElementById('board'), ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let mode='raster', W=0,H=0, board={left:0,top:0,spacing:0,size:0};
+let raster={dragging:false,center:null,radius:0,done:false,marked:[],inner:null,outer:null};
+let selected=new Set(), fit=null;
+
+function setStatus(msg,kind=''){const el=$('status');el.textContent=msg;el.className='status '+kind;}
+function setResult(msg){$('result').textContent=msg;}
+function resize(){
+ const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+ W=rect.width;H=rect.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ board.size=Math.min(W-44,H-44);board.spacing=board.size/(N-1);
+ board.left=(W-board.size)/2;board.top=(H-board.size)/2;
+ draw();
+}
+function pointAt(c,r){return {x:board.left+c*board.spacing,y:board.top+r*board.spacing};}
+function gridCoord(x,y){return {x:(x-board.left)/board.spacing,y:(y-board.top)/board.spacing};}
+function inBoard(x,y){return x>=board.left-board.spacing*.5&&x<=board.left+board.size+board.spacing*.5&&y>=board.top-board.spacing*.5&&y<=board.top+board.size+board.spacing*.5;}
+function eventPos(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function circle(x,y,r,color,width,dash=[]){if(!Number.isFinite(r)||r<0)return;ctx.beginPath();ctx.setLineDash(dash);ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);}
+function draw(){
+ if(!W||!H)return;
+ ctx.clearRect(0,0,W,H);
+ // Subtle board field and grid guides
+ ctx.fillStyle='#0d1727';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#1d2b40';ctx.lineWidth=1;
+ for(let i=0;i<N;i++){let p=pointAt(i,0).x,q=pointAt(0,i).y;ctx.beginPath();ctx.moveTo(p,board.top);ctx.lineTo(p,board.top+board.size);ctx.stroke();ctx.beginPath();ctx.moveTo(board.left,q);ctx.lineTo(board.left+board.size,q);ctx.stroke();}
+ if(mode==='raster') drawRaster();
+ else drawFit();
+}
+function drawRaster(){
+ if(raster.done&&raster.center){
+   if(raster.inner!==null)circle(raster.center.x,raster.center.y,raster.inner,'#ff626d',1.7);
+   if(raster.outer!==null)circle(raster.center.x,raster.center.y,raster.outer,'#ff626d',1.7);
+   circle(raster.center.x,raster.center.y,raster.radius,'#3995ff',3.2);
+ }
+ if(raster.dragging&&raster.center)circle(raster.center.x,raster.center.y,raster.radius,'#3995ff',3.2,[7,5]);
+ const marked=new Set(raster.marked.map(p=>p.r*N+p.c));
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const p=pointAt(c,r),key=r*N+c;
+  ctx.beginPath();ctx.arc(p.x,p.y,marked.has(key)?5.2:3.5,0,Math.PI*2);
+  ctx.fillStyle=marked.has(key)?'#3995ff':'#9aa7b8';ctx.fill();
+ }
+ if(raster.center){ctx.beginPath();ctx.arc(raster.center.x,raster.center.y,4,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();}
+}
+function drawFit(){
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const p=pointAt(c,r),yes=selected.has(r*N+c);
+  ctx.beginPath();ctx.arc(p.x,p.y,yes?5.3:3.5,0,Math.PI*2);
+  ctx.fillStyle=yes?'#3995ff':'#9aa7b8';ctx.fill();
+  if(yes){ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.strokeStyle='#3995ff66';ctx.lineWidth=1.3;ctx.stroke();}
+ }
+ if(fit){const x=board.left+fit.cx*board.spacing,y=board.top+fit.cy*board.spacing;
+  circle(x,y,fit.radius*board.spacing,'#ff626d',2.8);
+  ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='#ff626d';ctx.fill();
+ }
+}
+function resetRaster(){raster={dragging:false,center:null,radius:0,done:false,marked:[],inner:null,outer:null};setStatus('Drag on the grid to draw a new circle.');setResult('No calculation yet.');draw();}
+function rasterize(){
+ const {center,radius}=raster;
+ const threshold=board.spacing*.55;
+ let points=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const p=pointAt(c,r),d=Math.hypot(p.x-center.x,p.y-center.y);
+  if(Math.abs(d-radius)<=threshold)points.push({r,c,d});
+ }
+ // For tiny circles or a radius between grid rings, keep the closest grid point(s).
+ if(!points.length){
+  let best=Infinity;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=pointAt(c,r),d=Math.abs(Math.hypot(p.x-center.x,p.y-center.y)-radius);best=Math.min(best,d);}
+  const tol=1e-7;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=pointAt(c,r),d=Math.abs(Math.hypot(p.x-center.x,p.y-center.y)-radius);if(Math.abs(d-best)<tol)points.push({r,c,d:Math.hypot(p.x-center.x,p.y-center.y)});}
+ }
+ raster.marked=points;
+ if(points.length){const ds=points.map(p=>p.d);raster.inner=Math.min(...ds);raster.outer=Math.max(...ds);}
+ else{raster.inner=0;raster.outer=0;}
+ raster.done=true;
+ setStatus(`Rasterization complete: ${points.length} grid points highlighted.`, 'good');
+ setResult(`Center: (${center.x.toFixed(1)}, ${center.y.toFixed(1)}) canvas units\nRequested radius: ${radius.toFixed(2)} px\nHighlighted points: ${points.length}\nInner radius: ${raster.inner.toFixed(2)} px\nOuter radius: ${raster.outer.toFixed(2)} px`);
+ draw();
+}
+function solve3(A,b){
+ const m=A.map((row,i)=>[...row,b[i]]);
+ const scale=Math.max(...A.flat().map(Math.abs),1);
+ for(let col=0;col<3;col++){
+  let pivot=col;
+  for(let row=col+1;row<3;row++)if(Math.abs(m[row][col])>Math.abs(m[pivot][col]))pivot=row;
+  if(!Number.isFinite(m[pivot][col])||Math.abs(m[pivot][col])<=1e-10*scale)throw Error('Selected points are collinear or too close to collinear; a stable circle cannot be determined.');
+  [m[col],m[pivot]]=[m[pivot],m[col]];
+  const div=m[col][col];for(let j=col;j<4;j++)m[col][j]/=div;
+  for(let row=0;row<3;row++)if(row!==col){const f=m[row][col];for(let j=col;j<4;j++)m[row][j]-=f*m[col][j];}
+ }
+ const out=m.map(row=>row[3]);if(!out.every(Number.isFinite))throw Error('Calculation produced a non-finite result.');
+ return out;
+}
+function calculateFit(){
+ const pts=[...selected].map(k=>({x:k%N,y:Math.floor(k/N)}));
+ if(pts.length<3){fit=null;setStatus('Select at least 3 distinct grid points before calculating.','bad');setResult('Insufficient points.');draw();return;}
+ const n=pts.length;
+ let sx=0,sy=0,sxx=0,syy=0,sxy=0,sq=0,sxq=0,syq=0;
+ for(const p of pts){const q=p.x*p.x+p.y*p.y;sx+=p.x;sy+=p.y;sxx+=p.x*p.x;syy+=p.y*p.y;sxy+=p.x*p.y;sq+=q;sxq+=p.x*q;syq+=p.y*q;}
+ const A=[[sxx,sxy,sx],[sxy,syy,sy],[sx,sy,n]], b=[-sxq,-syq,-sq];
+ try{
+  const [aa,bb,cc]=solve3(A,b),cx=-aa/2,cy=-bb/2,r2=(aa*aa+bb*bb)/4-cc;
+  if(![cx,cy,r2].every(Number.isFinite))throw Error('Calculation produced a non-finite circle.');
+  if(r2<=1e-10)throw Error('The fitted radius is not positive. Select a more spread-out set of points.');
+  const radius=Math.sqrt(r2);if(!Number.isFinite(radius))throw Error('The fitted radius is not finite.');
+  fit={cx,cy,radius};
+  setStatus('Best-fit circle calculated successfully.','good');
+  setResult(`Selected points: ${n}\nCenter: (${cx.toFixed(4)}, ${cy.toFixed(4)}) grid units\nRadius: ${radius.toFixed(4)} grid units\nEquation: x² + y² ${aa>=0?'+':'−'} ${Math.abs(aa).toFixed(4)}x ${bb>=0?'+':'−'} ${Math.abs(bb).toFixed(4)}y ${cc>=0?'+':'−'} ${Math.abs(cc).toFixed(4)} = 0`);
+ }catch(err){fit=null;setStatus(err.message,'bad');setResult('No valid best-fit circle.');}
+ draw();
+}
+function switchMode(next){
+ mode=next;
+ $('tabRaster').classList.toggle('active',mode==='raster');$('tabFit').classList.toggle('active',mode==='fit');
+ $('rasterControls').classList.toggle('hidden',mode!=='raster');$('fitControls').classList.toggle('hidden',mode!=='fit');
+ $('legend').innerHTML=mode==='raster'?'<span><i class="dot" style="background:#9aa7b8"></i>Unselected grid points</span><span><i class="dot" style="background:#3995ff"></i>Rasterized circumference points</span><span><i class="dot" style="background:#ff626d"></i>Inner / outer circles</span>':'<span><i class="dot" style="background:#9aa7b8"></i>Unselected points</span><span><i class="dot" style="background:#3995ff"></i>Selected points</span><span><i class="dot" style="background:#ff626d"></i>Best-fit circle</span>';
+ $('methodText').textContent=mode==='raster'?'A grid point is highlighted when its radial distance from the requested circle is within 0.55 grid spacing. The red inner and outer circles pass through the nearest and farthest highlighted points. The center remains at the exact mouse-down location.':'The circle is fitted by algebraic least squares: x² + y² + Ax + By + C = 0. A 3×3 normal-equation system is solved using Gaussian elimination with partial pivoting.';
+ if(mode==='raster'){resetRaster();}else{selected.clear();fit=null;setStatus('Click grid points to select them, then press G to calculate.');setResult('No calculation yet.');draw();}
+}
+canvas.addEventListener('pointerdown',e=>{
+ const p=eventPos(e);if(!inBoard(p.x,p.y))return;
+ if(mode==='raster'){
+  raster={dragging:true,center:p,radius:0,done:false,marked:[],inner:null,outer:null};
+  canvas.setPointerCapture(e.pointerId);setStatus('Dragging: release the mouse to rasterize.');setResult('Circle preview in progress.');draw();
+ }else{
+  const g=gridCoord(p.x,p.y),c=Math.max(0,Math.min(N-1,Math.round(g.x))),r=Math.max(0,Math.min(N-1,Math.round(g.y))),key=r*N+c;
+  if(selected.has(key))selected.delete(key);else selected.add(key);
+  fit=null;setStatus(`${selected.size} point(s) selected.`);setResult('Press G to calculate the best-fit circle.');draw();
+ }
+});
+canvas.addEventListener('pointermove',e=>{
+ if(mode!=='raster'||!raster.dragging)return;
+ const p=eventPos(e);raster.radius=Math.hypot(p.x-raster.center.x,p.y-raster.center.y);draw();
+});
+canvas.addEventListener('pointerup',e=>{if(mode==='raster'&&raster.dragging){const p=eventPos(e);raster.radius=Math.hypot(p.x-raster.center.x,p.y-raster.center.y);raster.dragging=false;rasterize();}});
+canvas.addEventListener('pointercancel',()=>{if(raster.dragging){raster.dragging=false;resetRaster();}});
+$('tabRaster').addEventListener('click',()=>switchMode('raster'));
+$('tabFit').addEventListener('click',()=>switchMode('fit'));
+$('clearRaster').addEventListener('click',resetRaster);
+$('calculate').addEventListener('click',calculateFit);
+$('clearFit').addEventListener('click',()=>{selected.clear();fit=null;setStatus('Grid reset. Select points to begin again.');setResult('No calculation yet.');draw();});
+window.addEventListener('keydown',e=>{
+ if(mode!=='fit'||e.repeat)return;
+ if(e.key.toLowerCase()==='g'){e.preventDefault();calculateFit();}
+ if(e.key.toLowerCase()==='c'){e.preventDefault();$('clearFit').click();}
+});
+window.addEventListener('resize',resize);
+resize();
+})();
+</script>
 </body>
 </html>
